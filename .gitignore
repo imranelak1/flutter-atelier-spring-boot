@@ -1,0 +1,10 @@
+**/.DS_Store
+**/.idea/
+**/*.iml
+**/.vscode/
+backend/target/
+backend/.classpath
+backend/.project
+backend/.settings/
+*.log
+.env

@@ -1,0 +1,391 @@
+{
+  "info": {
+    "name": "Atelier Flutter et Spring Boot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "A · CRUD produit",
+      "item": [
+        {
+          "name": "01 · Créer le produit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Clavier\",\n  \"prix\": 250,\n  \"quantite\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.collectionVariables.set(\"produitId\", contenu.id);",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.nom).to.eql(\"Clavier\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 · Lister les produits",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.map(x => x.id)).to.include(Number(pm.collectionVariables.get(\"produitId\"))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 · Lire le produit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/{{produitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "{{produitId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.prix).to.eql(250); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 · Modifier le produit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produits/{{produitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "{{produitId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Clavier\",\n  \"prix\": 220,\n  \"quantite\": 8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.quantite).to.eql(8); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 · Supprimer le produit",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/{{produitId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "{{produitId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "A.5 · Relations et clients",
+      "item": [
+        {
+          "name": "06 · Créer la catégorie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Informatique\",\n  \"description\": \"Matériel et accessoires\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.collectionVariables.set(\"categorieId\", contenu.id);",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.nom).to.eql(\"Informatique\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 · Associer un produit à la catégorie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/produits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Clavier\",\n  \"prix\": 250,\n  \"quantite\": 10,\n  \"categorie\": {\n    \"id\": {{categorieId}}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.collectionVariables.set(\"produitId\", contenu.id);",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.categorie.nom).to.eql(\"Informatique\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 · Filtrer les produits par catégorie",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/produits/categorie/{{categorieId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "produits",
+                "categorie",
+                "{{categorieId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.map(x => x.id)).to.include(Number(pm.collectionVariables.get(\"produitId\"))); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 · Créer la cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clients"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Sara Alami\",\n  \"email\": \"sara@mail.com\",\n  \"telephone\": \"0612345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.collectionVariables.set(\"clientId\", contenu.id);",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.email).to.eql(\"sara@mail.com\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 · Lister les clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "clients"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const contenu = pm.response.json();",
+                  "pm.test(\"Contenu de la réponse\", () => { pm.expect(contenu.map(x => x.id)).to.include(Number(pm.collectionVariables.get(\"clientId\"))); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

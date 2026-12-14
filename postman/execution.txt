@@ -1,0 +1,193 @@
+newman
+
+Atelier Flutter et Spring Boot
+
+❏ A · CRUD produit
+↳ 01 · Créer le produit
+  POST http://127.0.0.1:18392/api/produits  
+  200 OK ★ 61ms time ★ 347B↑ 319B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 55B
+  │ {
+  │   "nom": "Clavier",
+  │   "prix": 250,
+  │   "quantite": 10
+  │ }
+  └ 
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 66B
+  │ {"id":1,"nom":"Clavier","prix":250,"quantite":10,"cate
+  │ gorie":null}
+  └
+  prepare   wait   dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  5ms       2ms    (cache)      482µs           53ms             3ms        126µs     65ms  
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 02 · Lister les produits
+  GET http://127.0.0.1:18392/api/produits  
+  200 OK ★ 5ms time ★ 239B↑ 324B↓ size ★ 7↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 71B
+  │ [{"id":1,"nom":"Clavier","prix":250.00,"quantite":10,"
+  │ categorie":null}]
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  329µs     262µs   (cache)      (cache)         3ms              848µs      34µs      4ms   
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 03 · Lire le produit
+  GET http://127.0.0.1:18392/api/produits/1  
+  200 OK ★ 7ms time ★ 241B↑ 322B↓ size ★ 7↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 69B
+  │ {"id":1,"nom":"Clavier","prix":250.00,"quantite":10,"c
+  │ ategorie":null}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  252µs     126µs   (cache)      (cache)         5ms              598µs      23µs      6ms   
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 04 · Modifier le produit
+  PUT http://127.0.0.1:18392/api/produits/1  
+  200 OK ★ 9ms time ★ 347B↑ 318B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 54B
+  │ {
+  │   "nom": "Clavier",
+  │   "prix": 220,
+  │   "quantite": 8
+  │ }
+  └ 
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 65B
+  │ {"id":1,"nom":"Clavier","prix":220,"quantite":8,"categ
+  │ orie":null}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  270µs     146µs   (cache)      (cache)         7ms              510µs      27µs      8ms   
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 05 · Supprimer le produit
+  DELETE http://127.0.0.1:18392/api/produits/1  
+  204 No Content ★ 6ms time ★ 244B↑ 201B↓ size ★ 7↑ 6↓ headers ★ 0 cookies
+  ↓ text/plain ★ text ★ plain ★ utf8
+
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  303µs     196µs   (cache)      (cache)         5ms              520µs      30µs      6ms   
+
+  ✓  HTTP 204
+
+❏ A.5 · Relations et clients
+↳ 06 · Créer la catégorie
+  POST http://127.0.0.1:18392/api/categories  
+  200 OK ★ 6ms time ★ 366B↑ 323B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 72B
+  │ {
+  │   "nom": "Informatique",
+  │   "description": "Matériel et accessoires"
+  │ }
+  └ 
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 70B
+  │ {"id":1,"nom":"Informatique","description":"Matériel e
+  │ t accessoires"}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  329µs     171µs   (cache)      (cache)         4ms              327µs      17µs      5ms   
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 07 · Associer un produit à la catégorie
+  POST http://127.0.0.1:18392/api/produits  
+  200 OK ★ 5ms time ★ 381B↑ 385B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 89B
+  │ {
+  │   "nom": "Clavier",
+  │   "prix": 250,
+  │   "quantite": 10,
+  │   "categorie": {
+  │     "id": 1
+  │   }
+  │ }
+  └ 
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 132B
+  │ {"id":2,"nom":"Clavier","prix":250,"quantite":10,"cate
+  │ gorie":{"id":1,"nom":"Informatique","description":"Mat
+  │ ériel et accessoires"}}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  336µs     230µs   (cache)      (cache)         3ms              385µs      57µs      4ms   
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 08 · Filtrer les produits par catégorie
+  GET http://127.0.0.1:18392/api/produits/categorie/1  
+  200 OK ★ 21ms time ★ 251B↑ 390B↓ size ★ 7↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 137B
+  │ [{"id":2,"nom":"Clavier","prix":250.00,"quantite":10,"
+  │ categorie":{"id":1,"nom":"Informatique","description":
+  │ "Matériel et accessoires"}}]
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  473µs     138µs   (cache)      (cache)         19ms             370µs      19µs      20ms  
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 09 · Créer la cliente
+  POST http://127.0.0.1:18392/api/clients  
+  200 OK ★ 18ms time ★ 373B↑ 329B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↑ raw ★ 82B
+  │ {
+  │   "nom": "Sara Alami",
+  │   "email": "sara@mail.com",
+  │   "telephone": "0612345678"
+  │ }
+  └ 
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 76B
+  │ {"id":1,"nom":"Sara Alami","email":"sara@mail.com","te
+  │ lephone":"0612345678"}
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  558µs     382µs   (cache)      (cache)         15ms             907µs      84µs      17ms  
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+↳ 10 · Lister les clients
+  GET http://127.0.0.1:18392/api/clients  
+  200 OK ★ 5ms time ★ 238B↑ 331B↓ size ★ 7↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ application/json ★ text ★ json ★ utf8 ★ 78B
+  │ [{"id":1,"nom":"Sara Alami","email":"sara@mail.com","t
+  │ elephone":"0612345678"}]
+  └
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  318µs     236µs   (cache)      (cache)         3ms              473µs      63µs      4ms   
+
+  ✓  HTTP 200
+  ✓  Contenu de la réponse
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                10 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                10 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                19 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 275ms                                       │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 764B (approx)                              │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 14ms [min: 5ms, max: 61ms, s.d.: 16ms]   │
+├─────────────────────────────────────────────────────────────────┤
+│ average first byte time: 12ms [min: 3ms, max: 53ms, s.d.: 14ms] │
+└─────────────────────────────────────────────────────────────────┘
